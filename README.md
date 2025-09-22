@@ -4,7 +4,7 @@ Ini adalah proyek aplikasi blog sederhana yang mencakup desain UI/UX di Figma, p
 
 ## Tautan Proyek Figma
 
-[Klik di sini](https://www.figma.com/file/your-figma-file)
+[Klik di sini](https://www.figma.com/design/bz2IlAUrSNkqyTvaUDCqQg/ITV?node-id=0-1&t=02DHmihVKB64vtdb-1)
 
 ### Cara Menjalankan Proyek
 
