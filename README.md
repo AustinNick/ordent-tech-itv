@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Simple Blog Application
 
-## Getting Started
+Ini adalah proyek aplikasi blog sederhana yang mencakup desain UI/UX di Figma, pengembangan frontend menggunakan Next.js, dan integrasi dengan REST API publik.
 
-First, run the development server:
+## Tautan Proyek Figma
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+[Klik di sini](https://www.figma.com/file/your-figma-file)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Cara Menjalankan Proyek
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Clone repositori ini:
+    ```bash
+    git clone <repository-url>
+    cd <repository-folder>
+    ```
+2. Install dependencies:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+    ```bash
+    npm install
+    # atau
+    yarn install
+    ```
 
-## Learn More
+3. Jalankan aplikasi secara lokal:
 
-To learn more about Next.js, take a look at the following resources:
+    ```bash
+    npm run dev
+    # atau
+    yarn dev
+    ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. Buka browser dan akses `http://localhost:3000` untuk melihat aplikasi.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Justifikasi Keputusan Teknis & Desain
 
-## Deploy on Vercel
+### Pilihan Desain
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Untuk desain di Figma, saya memilih layout responsif dengan grid fleksibel agar konten terlihat rapi di desktop maupun mobile. Skema warna saya pilih kombinasi netral dengan accent color terang (misal biru atau kuning) untuk menekankan elemen penting seperti tombol dan highlight post. Tujuannya agar user experience tetap nyaman, navigasi jelas, dan visual tetap modern tanpa terlalu ramai.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Pilihan Teknologi
+
+Saya memilih **Next.js** dibandingkan React biasa karena beberapa alasan:
+
+-   Mendukung **Server-Side Rendering (SSR)** dan **Static Site Generation (SSG)** secara native, yang meningkatkan performa dan SEO.
+-   Integrasi routing dan API yang lebih mudah dengan **App Router**.
+
+Keuntungan yang saya rasakan: pengembangan lebih cepat, optimasi halaman lebih mudah, dan kode lebih terstruktur dibandingkan membuat setup routing, SSR, dan optimasi performa sendiri di React biasa.
+
+### Tantangan
+
+Tantangan terbesar dalam ide desain adalah **menyeimbangkan tampilan visual yang modern dengan fungsionalitas dan kenyamanan pengguna**.
+
+-   Saya ingin tampilan post dan komentar terlihat rapi dan menarik, tapi tetap mudah dibaca di berbagai ukuran layar.
+-   Menentukan **skema warna** yang cukup kontras untuk highlight tanpa membuat mata cepat lelah.
+-   Membuat **hierarki visual** yang jelas: post, author, dan komentar harus tersusun logis namun tetap estetis.
+
+Solusi saya adalah memanfaatkan **grid responsif, spacing konsisten, dan accent color yang lembut**. Selain itu, Tailwind CSS membantu menerapkan **shadow, hover effect, dan padding** sehingga desain tetap modern dan user-friendly.
