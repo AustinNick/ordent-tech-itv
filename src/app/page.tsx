@@ -4,13 +4,12 @@ import { useEffect, useState } from "react"
 import PostComponent from "../components/post"
 import { Post } from "../types/post"
 import Loading from "../components/loading"
-import Header from "../components/header"
-import Footer from "../components/footer"
 
 export default function Home() {
     const [posts, setPosts] = useState<Post[]>([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState("")
+    const [search, setSearch] = useState("")
 
     const fetchPosts = async () => {
         try {
@@ -36,9 +35,21 @@ export default function Home() {
         fetchPosts()
     }, [])
 
+    useEffect(() => {
+        if (search.trim() === "") {
+            setPosts(posts)
+        } else {
+            setPosts(
+                posts.filter((post) =>
+                    post.title.toLowerCase().includes(search.toLowerCase())
+                )
+            )
+        }
+    }, [search, posts])
+
     return (
         <main className="flex-1 py-12">
-            <section className="pb-16">
+            <section className="pb-8">
                 <div className="max-w-4xl mx-auto text-center px-4">
                     <h1 className="text-4xl md:text-5xl font-bold mb-4">
                         Welcome to Post
@@ -50,6 +61,14 @@ export default function Home() {
                         Sharing thoughts, stories, and ideas — powered by
                         JSONPlaceholder 🚀
                     </p>
+
+                    <input
+                        type="text"
+                        placeholder="Search posts by title..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        className="w-full max-w-md px-4 py-2 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400 mt-8"
+                    />
                 </div>
             </section>
 
@@ -66,6 +85,7 @@ export default function Home() {
                                 id={post.id}
                                 title={post.title}
                                 body={post.body}
+                                userId={post.userId}
                                 highlight={(idx + 1) % 5 === 0}
                             />
                         ))}
